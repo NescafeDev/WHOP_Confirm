@@ -8,7 +8,7 @@ if (!iapEncoded) {
 }
 const inAppPurchase = JSON.parse(atob(iapEncoded));
 
-sdk.purchase(inAppPurchase)
+sdk.inAppPurchase(inAppPurchase)
     .then(() => location.replace("https://go.kenangraceuniversity.com/offer-confirmation-page"))
     .catch((e) => {
         console.error(e);
