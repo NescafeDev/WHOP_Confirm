@@ -13,9 +13,11 @@ const inAppPurchase = JSON.parse(atob(iapEncoded));
 
 console.log(inAppPurchase);
 
-sdk.inAppPurchase(inAppPurchase)
+const purchase = await sdk.inAppPurchase(inAppPurchase)
     .then(() => location.replace("https://go.kenangraceuniversity.com/offer-confirmation-page"))
     .catch((e) => {
         console.error(e);
         location.replace("https://go.kenangraceuniversity.com/first-course-page");
     });
+
+console.log("Purchase:", purchase);
